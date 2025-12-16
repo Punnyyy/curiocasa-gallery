@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' https: 'unsafe-inline' 'unsafe-eval'; style-src 'self' https: 'unsafe-inline';">
+    
+    <title>Sign In | CURIOCASA Studio</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --gold: #C5A059; --dark-studio: #0F0F0F; }
+        body { 
+            background-color: var(--dark-studio); 
+            color: #fff; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-family: 'Montserrat', sans-serif; 
+            margin: 0; 
+            overflow: hidden; 
+        }
+
+        .login-card { 
+            width: 100%; 
+            max-width: 400px; 
+            padding: 40px; 
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            text-align: center; 
+            z-index: 10;
+        }
+
+        /* Form Styling */
+        .form-group-custom { position: relative; margin-bottom: 30px; text-align: left; }
+        .form-group-custom input { 
+            width: 100%; 
+            background: transparent !important; 
+            border: none; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
+            color: #fff !important; 
+            padding: 10px 0; 
+            outline: none; 
+        }
+        .form-group-custom label { 
+            position: absolute; 
+            top: 10px; 
+            left: 0; 
+            font-size: 0.8rem; 
+            color: rgba(255, 255, 255, 0.4); 
+            pointer-events: none; 
+            transition: 0.3s; 
+            text-transform: uppercase;
+        }
+
+        /* Floating Label Logic */
+        .form-group-custom input:focus ~ label,
+        .form-group-custom input:not(:placeholder-shown) ~ label { 
+            top: -15px; 
+            font-size: 0.6rem; 
+            color: var(--gold); 
+        }
+
+        /* 2. PERBAIKAN TOMBOL: Pastikan z-index tinggi agar bisa diklik */
+        .btn-authorize { 
+            background: var(--gold); 
+            color: #000; 
+            border: none; 
+            width: 100%; 
+            padding: 15px; 
+            font-weight: 600; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            cursor: pointer; 
+            position: relative;
+            z-index: 100; /* Di atas elemen kursor/animasi */
+            transition: 0.3s;
+        }
+        .btn-authorize:hover { background: #fff; }
+
+        /* 3. PERBAIKAN KURSOR: Pointer events NONE agar tidak menghalangi klik */
+        .cursor-dot, .cursor-outline { 
+            pointer-events: none !important; 
+            position: fixed; 
+            border-radius: 50%; 
+            z-index: 9999; 
+        }
+        .cursor-dot { width: 6px; height: 6px; background-color: var(--gold); }
+        .cursor-outline { width: 25px; height: 25px; border: 1px solid var(--gold); }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div class="login-card">
+        <h2 style="font-family: 'Playfair Display';">CURIOCASA</h2>
+        <p style="font-size: 0.6rem; color: var(--gold); letter-spacing: 3px; margin-bottom: 40px;">STUDIO ACCESS</p>
+
+        <form action="/login" method="POST" id="loginForm">
+            <div class="form-group-custom">
+                <input type="email" name="email" id="email" placeholder=" " required>
+                <label for="email">Email Address</label>
+            </div>
+            
+            <div class="form-group-custom">
+                <input type="password" name="password" id="password" placeholder=" " required>
+                <label for="password">Password</label>
+            </div>
+
+            <button type="submit" class="btn-authorize">ENTER STUDIO</button>
+
+            <div style="margin-top: 25px; font-size: 0.7rem;">
+                <a href="/" style="color: rgba(255,255,255,0.4); text-decoration: none;">← Gallery</a>
+                <span class="mx-2" style="color: rgba(255,255,255,0.1);">|</span>
+                <a href="/signup" style="color: rgba(255,255,255,0.4); text-decoration: none;">Sign Up</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const dot = document.querySelector(".cursor-dot");
+        const outline = document.querySelector(".cursor-outline");
+        window.addEventListener("mousemove", (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            dot.style.transform = `translate(${posX}px, ${posY}px)`;
+            outline.style.transform = `translate(${posX}px, ${posY}px)`;
+        });
+    </script>
+</body>
+</html>

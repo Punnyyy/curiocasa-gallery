@@ -1,0 +1,21 @@
+# Folder lingkungan virtual
+venv/
+env/
+ENV/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database lokal (biar server tidak bentrok dengan data di laptop)
+*.db
+gallery.db
+
+# Folder upload lokal (biasanya server punya storage sendiri)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# File sistem
+.DS_Store
+Thumbs.db

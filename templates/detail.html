@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ artwork.title }} | CURIOCASA Detail</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .art-frame {
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+            max-width: 90%; /* Agar tidak memenuhi layar */
+            margin: 0 auto;
+        }
+        .art-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .rating-input {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+        .rating-input input { display: none; }
+        .rating-input label {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #ddd;
+            transition: 0.2s;
+        }
+        .rating-input input:checked ~ label,
+        .rating-input label:hover,
+        .rating-input label:hover ~ label {
+            color: var(--gold-primary);
+        }
+        .critique-box {
+            background: #fdfdfd;
+            border-left: 3px solid var(--gold-primary);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .star-active { color: var(--gold-primary); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg py-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">CURIOCASA</a>
+            <div class="ms-auto">
+                <a href="/" class="btn-curiocasa" style="padding: 8px 20px; font-size: 0.7rem;">Kembali ke Galeri</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        <div class="row align-items-center">
+            <div class="col-lg-7 mb-5 mb-lg-0 text-center">
+                <div class="art-frame">
+                    <img src="{{ url_for('static', filename='uploads/' + artwork.image_file) }}" alt="{{ artwork.title }}">
+                </div>
+            </div>
+
+            <div class="col-lg-5 ps-lg-5">
+                <span class="hero-subtitle">Exhibition Piece</span>
+                <h1 class="serif mb-2" style="font-size: 3rem;">{{ artwork.title }}</h1>
+                <p class="text-muted text-uppercase mb-4" style="letter-spacing: 2px;">Artist: {{ artwork.artist_name }}</p>
+                
+                <div class="description-text mb-5">
+                    <h6 class="text-dark fw-bold">Curator's Note:</h6>
+                    <p class="text-muted">{{ artwork.description or "Tidak ada deskripsi untuk karya ini." }}</p>
+                </div>
+
+                <hr>
+
+               <div class="critique-section mt-5">
+                        <h4 class="serif mb-3">Give Your Critique</h4>
+                        <form action="{{ url_for('artwork_detail', art_id=artwork.id) }}" method="POST">
+                            <div class="mb-3">
+                                <label class="small text-muted mb-2 d-block text-uppercase">Your Rating</label>
+                                <div class="rating-input">
+                                    <input type="radio" name="rating" value="5" id="5"><label for="5"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="rating" value="4" id="4"><label for="4"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="rating" value="3" id="3"><label for="3"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="rating" value="2" id="2"><label for="2"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="rating" value="1" id="1" required><label for="1"><i class="fas fa-star"></i></label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <textarea name="comment" class="form-control" rows="3" placeholder="Apa pendapat Anda tentang karya ini?" required style="border-radius:0; border: 1px solid #eee;"></textarea>
+                            </div>
+                            <button type="submit" class="btn-curiocasa w-100">Kirim Kritik Profesional</button>
+                        </form>
+                    </div>
+
+                    <div class="critiques-list mt-5">
+                        <h6 class="serif border-bottom pb-2">Recent Critiques ({{ artwork.reviews|length }})</h6>
+                        {% for c in artwork.reviews|reverse %}
+                        <div class="critique-box">
+                            <div class="mb-1">
+                                {% for i in range(c.rating) %}
+                                <i class="fas fa-star star-active" style="font-size: 0.7rem;"></i>
+                                {% endfor %}
+                            </div>
+                            <p class="mb-0 small" style="font-style: italic; color: #555;">"{{ c.comment }}"</p>
+                            <small class="text-muted" style="font-size: 0.6rem;">— Posted on {{ c.date_posted.strftime('%d %b %Y') }}</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

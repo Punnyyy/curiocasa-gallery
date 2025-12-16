@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join as Artist | CURIOCASA</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        :root { --gold: #C5A059; --dark-studio: #0F0F0F; }
+        body { background-color: var(--dark-studio); color: #fff; font-family: 'Montserrat', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow-x: hidden; }
+        
+        .signup-card {
+            width: 100%; max-width: 500px; padding: 50px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .signup-card h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 5px; text-align: center; }
+        .signup-card p.subtitle { font-size: 0.6rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; text-align: center; margin-bottom: 40px; }
+
+        /* Input Styling */
+        .form-group-custom { position: relative; margin-bottom: 25px; }
+        .form-group-custom input {
+            width: 100%; background: transparent; border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff; padding: 10px 0; outline: none; font-size: 0.85rem; transition: 0.3s;
+        }
+        .form-group-custom label {
+            position: absolute; top: 10px; left: 0; font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4); pointer-events: none; transition: 0.3s;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .form-group-custom input:focus ~ label,
+        .form-group-custom input:valid ~ label { top: -15px; font-size: 0.55rem; color: var(--gold); }
+        .form-group-custom input:focus { border-bottom-color: var(--gold); }
+
+        .btn-join {
+            background: var(--gold); color: #000; border: none; width: 100%;
+            padding: 14px; font-weight: 600; font-size: 0.7rem; letter-spacing: 2px;
+            text-transform: uppercase; margin-top: 20px; transition: 0.4s;
+        }
+        .btn-join:hover { background: #fff; transform: translateY(-2px); }
+        .footer-text { text-align: center; margin-top: 25px; font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+        .footer-text a { color: var(--gold); text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <div class="signup-card" data-aos="fade-up">
+        <h2>JOIN THE GALLERY</h2>
+        <p class="subtitle">Start your artistic journey</p>
+<form action="/signup" method="POST">
+    <div class="form-group-custom">
+        <input type="text" id="name" name="name" required>
+        <label for="name">Full Artist Name</label>
+    </div>
+    
+    <div class="form-group-custom">
+        <input type="email" id="email" name="email" required>
+        <label for="email">Email Address</label>
+    </div>
+
+    <div class="form-group-custom">
+        <input type="password" id="password" name="password" required>
+        <label for="password">Create Security Password</label>
+    </div>
+
+    <button type="submit" class="btn-join">Register Account</button>
+
+    <p class="footer-text">
+        Already a member? <a href="/login">LOG IN HERE</a>
+    </p>
+    
+</form>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000 });
+        const dot = document.querySelector("[data-cursor-dot]"), outline = document.querySelector("[data-cursor-outline]");
+        window.addEventListener("mousemove", e => {
+            dot.style.left = outline.style.left = `${e.clientX}px`;
+            dot.style.top = outline.style.top = `${e.clientY}px`;
+            outline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+        });
+    </script>
+</body>
+</html>
