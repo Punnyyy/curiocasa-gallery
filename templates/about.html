@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | CURIOCASA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        :root {
+            --gold-primary: #c5a059;
+            --dark-bg: #1a1a1a;
+            --light-bg: #f9f9f9;
+        }
+
+        body { background-color: var(--light-bg); font-family: 'Montserrat', sans-serif; color: #333; }
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* Header Section */
+        .about-hero {
+            padding: 120px 0 80px 0;
+            background-color: #fff;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .hero-title { font-size: 4rem; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 20px; }
+        
+        /* Content Section */
+        .about-content { padding: 80px 0; line-height: 2; font-size: 1.1rem; color: #555; }
+        .vision-box { border-left: 2px solid var(--gold-primary); padding-left: 30px; margin: 40px 0; }
+
+        /* Contact Section */
+        .contact-wrapper {
+            background-color: #111;
+            color: #fff;
+            padding: 100px 0;
+            margin-top: 50px;
+        }
+
+        .glass-form {
+            background: #1a1a1a;
+            padding: 40px;
+            border: 1px solid #222;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .form-control {
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+            color: #fff !important;
+            border-radius: 0 !important;
+            padding: 12px 0 !important;
+            font-size: 0.95rem;
+            transition: all 0.4s ease;
+        }
+
+        .form-control:focus {
+            border-bottom: 1px solid var(--gold-primary) !important;
+            box-shadow: none !important;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-send {
+            background: var(--gold-primary);
+            color: #fff;
+            border: none;
+            padding: 18px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-send:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar py-4">
+        <div class="container">
+            <a class="navbar-brand serif text-dark" href="/">CURIOCASA</a>
+            <a href="/" class="text-dark text-decoration-none small" style="letter-spacing: 2px;">← BACK TO GALLERY</a>
+        </div>
+    </nav>
+
+    <section class="about-hero">
+        <div class="container">
+            <span class="hero-subtitle text-muted small text-uppercase" style="letter-spacing: 5px;">Since 2025</span>
+            <h1 class="hero-title serif">Our Story</h1>
+        </div>
+    </section>
+
+    <section class="about-content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <p>CURIOCASA lahir dari keinginan untuk menjembatani seniman berbakat dengan kolektor dunia melalui medium digital yang intim dan terkurasi. Kami bukan sekadar platform, melainkan sebuah rumah virtual di mana setiap karya memiliki ruang untuk bernapas dan bercerita.</p>
+                    
+                    <div class="vision-box">
+                        <h4 class="serif text-dark">Visi Kami</h4>
+                        <p>Menjadi ekosistem seni paling prestisius bagi pelukis kontemporer, mengutamakan keaslian ekspresi, dan memberikan akses langsung bagi kolektor untuk terhubung dengan jiwa di balik kanvas.</p>
+                    </div>
+
+                    <p>Di CURIOCASA, kami percaya bahwa seni adalah bahasa universal. Melalui teknologi Flask dan dedikasi pada estetika modern, kami menghadirkan pengalaman galeri fisik langsung ke layar Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-wrapper">
+        <div class="container">
+            <div class="row justify-content-center align-items-center">
+                
+                <div class="col-lg-5 pe-lg-5 mb-5 mb-lg-0">
+                    <h2 class="serif mb-4" style="font-size: 3rem; color: #fff;">Get in Touch</h2>
+                    <p style="color: #bbb; line-height: 1.8; font-size: 1rem; margin-bottom: 40px;">
+                        Untuk pertanyaan seputar pameran atau koleksi, silakan hubungi kami langsung via WhatsApp. Tim kami akan segera merespons pesan Anda.
+                    </p>
+                    <div class="contact-info">
+                        <p class="mb-1 small text-uppercase" style="letter-spacing: 3px; color: var(--gold-primary);">WhatsApp Official</p>
+                        <h5 class="serif" style="color: #fff;">+62 851 9407 0540</h5>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="glass-form">
+                        <form action="{{ url_for('send_whatsapp') }}" method="POST">
+                            <div class="mb-3">
+                                <label class="small text-uppercase mb-2" style="letter-spacing: 2px; color: #888; font-size: 0.7rem;">Your Name</label>
+                                <input type="text" name="name" class="form-control" placeholder="Alexander Doe" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="small text-uppercase mb-2" style="letter-spacing: 2px; color: #888; font-size: 0.7rem;">Subject</label>
+                                <input type="text" name="subject" class="form-control" placeholder="Inquiry / Purchase" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="small text-uppercase mb-2" style="letter-spacing: 2px; color: #888; font-size: 0.7rem;">Message</label>
+                                <textarea name="message" class="form-control" rows="3" placeholder="How can we help?" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-send w-100">
+                                <i class="fab fa-whatsapp me-2"></i> SEND VIA WHATSAPP
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5 text-center">
+        <p class="text-muted small">© 2025 CURIOCASA Exhibition. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

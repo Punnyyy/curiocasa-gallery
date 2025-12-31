@@ -106,22 +106,34 @@ body {
     letter-spacing: 2px;
     color: var(--text-muted);
 }
-
-/* --- 4. BUTTONS & UI ELEMENTS --- */
-.btn-curiocasa {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
+/* Style Tombol Premium */
+.btn-contact {
+    background-color: transparent;
+    border: 1px solid var(--dark);
+    color: var(--dark);
+    padding: 12px 30px;
     letter-spacing: 2px;
-    padding: 15px 35px;
-    border: 1px solid var(--dark-bg);
-    background: transparent;
-    color: var(--dark-bg);
-    cursor: pointer;
-    transition: var(--transition-smooth);
-    text-decoration: none;
-    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-contact:hover {
+    background-color: var(--dark);
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.contact-section {
+    border-top: 1px double #ddd;
+    border-bottom: 1px double #ddd;
+    padding: 20px 0;
+    margin: 30px 0;
 }
 
 .btn-curiocasa:hover {
@@ -202,4 +214,49 @@ body {
     pointer-events: none;
     z-index: 9998;
     transition: transform 0.15s ease-out;
+}
+/* --- ABOUT PAGE UPDATES --- */
+
+.contact-wrapper {
+    background-color: #111 !important; 
+    padding: 80px 0;
+}
+
+/* Memperbaiki teks agar tidak terlalu gelap */
+.contact-wrapper p {
+    color: #bbb !important; /* Abu-abu terang agar kontras dengan background hitam */
+    line-height: 1.8;
+}
+
+.glass-form {
+    background: #1a1a1a !important;
+    padding: 40px;
+    border: 1px solid #222;
+}
+
+/* Membuat form lebih ramping dan elegan */
+.custom-input {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #333 !important;
+    color: #fff !important;
+    border-radius: 0 !important;
+    padding: 8px 0 !important;
+    font-size: 0.9rem !important;
+}
+
+.custom-input:focus {
+    border-bottom: 1px solid #c5a059 !important;
+    box-shadow: none !important;
+}
+
+.btn-send {
+    background: #c5a059 !important;
+    color: #fff !important;
+    border: none;
+    padding: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: 0.3s;
 }

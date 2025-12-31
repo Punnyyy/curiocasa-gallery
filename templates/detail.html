@@ -4,23 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ artwork.title }} | CURIOCASA Detail</title>
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
     <style>
+        body { background-color: #FDFDFD; }
+        
         .art-frame {
             background: #fff;
-            padding: 20px;
-            box-shadow: 0 10px 50px rgba(0,0,0,0.1);
-            border: 1px solid #eee;
-            max-width: 90%; /* Agar tidak memenuhi layar */
+            padding: 25px;
+            box-shadow: 0 15px 60px rgba(0,0,0,0.08);
+            border: 1px solid #f0f0f0;
+            max-width: 100%;
             margin: 0 auto;
+            transition: transform 0.5s ease;
         }
+        
+        .art-frame:hover { transform: scale(1.01); }
+
         .art-frame img {
             width: 100%;
             height: auto;
             display: block;
         }
+
+        /* Star Rating Logic */
         .rating-input {
             display: flex;
             flex-direction: row-reverse;
@@ -39,84 +49,158 @@
         .rating-input label:hover ~ label {
             color: var(--gold-primary);
         }
+
         .critique-box {
-            background: #fdfdfd;
+            background: #fff;
             border-left: 3px solid var(--gold-primary);
-            padding: 15px;
-            margin-bottom: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
         }
+        
         .star-active { color: var(--gold-primary); }
+        
+        .btn-contact-artist {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--dark-bg);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: 0.3s;
+            border: none;
+        }
+        .btn-contact-artist:hover {
+            background: var(--gold-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .critiques-list {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
     </style>
 </head>
 <body>
 
     <nav class="navbar navbar-expand-lg py-4">
         <div class="container">
-            <a class="navbar-brand" href="/">CURIOCASA</a>
+            <a class="navbar-brand serif" href="/" style="font-size: 1.5rem; letter-spacing: 3px; color: var(--dark-bg); text-decoration: none;">CURIOCASA</a>
             <div class="ms-auto">
-                <a href="/" class="btn-curiocasa" style="padding: 8px 20px; font-size: 0.7rem;">Kembali ke Galeri</a>
+                <a href="/" class="btn-contact" style="font-size: 0.65rem; padding: 10px 20px;">← Back to Gallery</a>
             </div>
         </div>
     </nav>
 
-    <div class="container mt-5 mb-5">
-        <div class="row align-items-center">
-            <div class="col-lg-7 mb-5 mb-lg-0 text-center">
+    <div class="container mt-4 mb-5">
+        <div class="row g-5">
+            <div class="col-lg-7 text-center">
                 <div class="art-frame">
                     <img src="{{ url_for('static', filename='uploads/' + artwork.image_file) }}" alt="{{ artwork.title }}">
                 </div>
             </div>
 
-            <div class="col-lg-5 ps-lg-5">
-                <span class="hero-subtitle">Exhibition Piece</span>
-                <h1 class="serif mb-2" style="font-size: 3rem;">{{ artwork.title }}</h1>
-                <p class="text-muted text-uppercase mb-4" style="letter-spacing: 2px;">Artist: {{ artwork.artist_name }}</p>
+            <div class="col-lg-5">
+                <span class="hero-subtitle">Masterpiece Exhibition</span>
+                <h1 class="serif mb-2" style="font-size: 3.5rem; line-height: 1.1;">{{ artwork.title }}</h1>
+                <p class="text-muted text-uppercase mb-4" style="letter-spacing: 2px; font-size: 0.8rem;">
+                    Created by: <a href="{{ url_for('profile', artist_name=artwork.artist_name) }}" class="text-dark fw-bold text-decoration-none">{{ artwork.artist_name }}</a>
+                </p>
                 
-                <div class="description-text mb-5">
-                    <h6 class="text-dark fw-bold">Curator's Note:</h6>
-                    <p class="text-muted">{{ artwork.description or "Tidak ada deskripsi untuk karya ini." }}</p>
+                <div class="description-text mb-4">
+                    <h6 class="text-dark fw-bold text-uppercase small" style="letter-spacing: 1px;">Curator's Note</h6>
+                    <p class="text-muted" style="font-size: 0.95rem; line-height: 1.8;">
+                        {{ artwork.description or "No artist notes provided for this curation." }}
+                    </p>
                 </div>
 
-                <hr>
+               <div class="artist-info-box p-4 border mt-5">
+                <h5 class="serif">Interested in this work?</h5>
+                <p class="text-muted small">Hubungi artis secara langsung untuk negosiasi atau informasi lebih lanjut.</p>
+                
+                <a href="https://wa.me/{{ artwork.author.phone }}?text=*Halo {{ artwork.author.username }}!*%0A%0ASaya tertarik dengan karya Anda yang berjudul *'{{ artwork.title }}'* di CURIOCASA.%0A%0AApakah karya ini masih tersedia?" 
+                target="_blank" 
+                class="btn btn-dark rounded-0 w-100 py-3">
+                    <i class="fab fa-whatsapp me-2"></i> CONTACT ARTIST VIA WA
+                </a>
+            </div>
+                    
+                    <form action="{{ url_for('like_artwork', art_id=artwork.id) }}" method="POST" class="d-inline ms-3">
+                        <button type="submit" class="btn btn-outline-danger btn-sm border-0">
+                            <i class="fas fa-heart"></i> {{ artwork.likes|length }}
+                        </button>
+                    </form>
+                </div>
 
-               <div class="critique-section mt-5">
-                        <h4 class="serif mb-3">Give Your Critique</h4>
-                        <form action="{{ url_for('artwork_detail', art_id=artwork.id) }}" method="POST">
-                            <div class="mb-3">
-                                <label class="small text-muted mb-2 d-block text-uppercase">Your Rating</label>
-                                <div class="rating-input">
-                                    <input type="radio" name="rating" value="5" id="5"><label for="5"><i class="fas fa-star"></i></label>
-                                    <input type="radio" name="rating" value="4" id="4"><label for="4"><i class="fas fa-star"></i></label>
-                                    <input type="radio" name="rating" value="3" id="3"><label for="3"><i class="fas fa-star"></i></label>
-                                    <input type="radio" name="rating" value="2" id="2"><label for="2"><i class="fas fa-star"></i></label>
-                                    <input type="radio" name="rating" value="1" id="1" required><label for="1"><i class="fas fa-star"></i></label>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <textarea name="comment" class="form-control" rows="3" placeholder="Apa pendapat Anda tentang karya ini?" required style="border-radius:0; border: 1px solid #eee;"></textarea>
-                            </div>
-                            <button type="submit" class="btn-curiocasa w-100">Kirim Kritik Profesional</button>
-                        </form>
-                    </div>
+                <hr class="mb-5">
 
-                    <div class="critiques-list mt-5">
-                        <h6 class="serif border-bottom pb-2">Recent Critiques ({{ artwork.reviews|length }})</h6>
-                        {% for c in artwork.reviews|reverse %}
-                        <div class="critique-box">
-                            <div class="mb-1">
-                                {% for i in range(c.rating) %}
-                                <i class="fas fa-star star-active" style="font-size: 0.7rem;"></i>
-                                {% endfor %}
+                <div class="critique-section">
+                    <h4 class="serif mb-4">Professional Critique</h4>
+                    <form action="{{ url_for('artwork_detail', art_id=artwork.id) }}" method="POST">
+                        <div class="mb-4">
+                            <label class="small text-muted mb-2 d-block text-uppercase fw-bold" style="letter-spacing: 1px;">Rate this Work</label>
+                            <div class="rating-input">
+                                <input type="radio" name="rating" value="5" id="star5"><label for="star5"><i class="fas fa-star"></i></label>
+                                <input type="radio" name="rating" value="4" id="star4"><label for="star4"><i class="fas fa-star"></i></label>
+                                <input type="radio" name="rating" value="3" id="star3"><label for="star3"><i class="fas fa-star"></i></label>
+                                <input type="radio" name="rating" value="2" id="star2"><label for="star2"><i class="fas fa-star"></i></label>
+                                <input type="radio" name="rating" value="1" id="star1" required><label for="star1"><i class="fas fa-star"></i></label>
                             </div>
-                            <p class="mb-0 small" style="font-style: italic; color: #555;">"{{ c.comment }}"</p>
-                            <small class="text-muted" style="font-size: 0.6rem;">— Posted on {{ c.date_posted.strftime('%d %b %Y') }}</small>
                         </div>
-                        {% endfor %}
-                    </div>
+                        <div class="mb-4">
+                            <textarea name="comment" class="form-control" rows="4" placeholder="Share your perspective..." required style="border-radius:0; border: 1px solid #ddd; font-size: 0.9rem; padding: 15px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn-contact w-100 justify-content-center">Submit Review</button>
+                    </form>
                 </div>
+
+                <div class="critiques-list mt-5">
+                    <h6 class="serif border-bottom pb-2 mb-4 text-uppercase" style="letter-spacing: 2px;">Recent Critiques ({{ artwork.reviews|length }})</h6>
+                    
+                    {% for c in artwork.reviews|reverse %}
+                    <div class="critique-box">
+                        <div class="mb-2">
+                            {% for i in range(c.rating) %}
+                            <i class="fas fa-star star-active" style="font-size: 0.65rem;"></i>
+                            {% endfor %}
+                        </div>
+                        <p class="mb-2 small" style="color: #444; line-height: 1.6;">"{{ c.comment }}"</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted" style="font-size: 0.6rem; text-transform: uppercase;">{{ c.user_name or 'Anonymous Guest' }}</span>
+                            <span class="text-muted" style="font-size: 0.6rem;">{{ c.date_posted.strftime('%d %b %Y') }}</span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="text-muted small italic">Be the first to critique this masterpiece.</p>
+                    {% endfor %}
+                </div>
+
             </div>
         </div>
     </div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <script>
+        const dot = document.querySelector(".cursor-dot");
+        const outline = document.querySelector(".cursor-outline");
+        window.addEventListener("mousemove", (e) => {
+            dot.style.left = e.clientX + "px";
+            dot.style.top = e.clientY + "px";
+            outline.animate({
+                left: e.clientX + "px",
+                top: e.clientY + "px"
+            }, { duration: 500, fill: "forwards" });
+        });
+    </script>
 
 </body>
 </html>
